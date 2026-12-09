@@ -554,7 +554,25 @@ sizes. Its "Open items" list is the analysis backlog.
 
 ## Project status
 
-- **Last Updated:** 2026-11-12
+- **Last Updated:** 2026-12-09
+- **What Changed (2026-12-09):** B1, altitude alone. `r-unmarked` 1.5.2 installed in
+  `pehuen-analysis` (conda-forge). New `R/00_occupancy.R`: ψ(.) vs ψ(altitude_m), p(effort),
+  covariates z-scored over the whole registry, and a `usable` flag (≥ 3 detecting stations,
+  ψ < 0.95, finite SEs, no ψ coefficient beyond ±10 logit/SD = separation). New
+  `R/10_occupancy_altitude.R` fits culpeo, liebre and perro per season at 14 d and 7 d, with all
+  stations and without CT09/CT19 → `data/occupancy_altitude.csv`,
+  `figures/10_occupancy_altitude.png`. `tests/test_occupancy.R`: the unmarked null model
+  reproduces all 45 non-boundary 7/14 d fits in `occasion_length_scan.csv` (worst 0.0006), so
+  §B0.1 can now be cited; simulation recovery on the real altitudes passes (median bias −0.16
+  logit/SD, coverage 0.98, ~6 % separated fits, all flagged). **Result:** no usable fit shows an
+  altitude effect. Every 95 % CI spans 0, and ψ(altitude) never beats ψ(.) by more than 0 ΔAIC.
+  The same holds without the ranger stations.
+  **Integration Status:** `In Progress [REMAINING: human-activity index on ψ; Royle–Nichols
+  for liebre; status documents]`.
+  **Blockers/Notes:** with ~25 stations the median SE is ~0.6 logit per SD of altitude
+  (~139 m), so only steep gradients are detectable. "No effect found" is not "no effect".
+  Perro Verano 2024-25 (14 d) is quasi-separated, yet passes the ±10 rule. `RANGER_STATIONS`
+  is restated in `10` from `08` (a duplicated decision, still to be moved to a shared module).
 - **What Changed (2026-11-12):** Branch `docs/scope-cut`. Scope decision: five candidate
   analyses are **out of scope for this research** and removed from both status documents
   (§2.3, §3.3, §4.6, §8) and from the methods-menu backlog: moon and weather effects on

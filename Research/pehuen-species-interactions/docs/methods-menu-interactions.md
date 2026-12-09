@@ -847,14 +847,21 @@ research group to Bosque Pehuén, and the most obvious collaboration or peer-rev
       **(2026-10-06.** Season required, `OCCASION_DAYS = 14` measured in §B0.1,
       unsurveyed occasions NA. Surveyed-day rule shared with 02 as
       `effort_admissible()`. 33 assertions in `tests/test_detection_history.R`.**)**
-- [ ] Fit single-season occupancy for common species with altitude covariate.
+- [x] Fit single-season occupancy for common species with altitude covariate.
+      **(2026-12-09.** `R/00_occupancy.R` + `R/10_occupancy_altitude.R` →
+      `data/occupancy_altitude.csv`. No usable species × season shows an altitude
+      effect (every 95 % CI spans 0), with or without CT09/CT19. Power is low: SE ≈ 0.6
+      logit per SD of altitude.**)**
       **Unblocked upstream 2026-10-05** (schema 5: `stations_sha256` published and
       checked, so altitude is a verified covariate) and on the consumer side 2026-10-06
       (detection history). Scope set by §B0.1: culpeo (6 seasons), liebre (~4), perro
       with a low-p caveat; puma, guiña and jabalí excluded with the §B0.1 table as
       evidence. Needs `unmarked` installed in `pehuen-analysis`. Report 14 d with a 7 d
       sensitivity run.
-- [ ] **Reproduce the §B0.1 table with `unmarked` before citing any of it.**
+- [x] **Reproduce the §B0.1 table with `unmarked` before citing any of it.**
+      **(2026-12-09:** `tests/test_occupancy.R` reproduces all 45 non-boundary 7/14 d
+      null fits within 0.005 (worst 0.0006). `glmmTMB`/`spOccupancy` are still not
+      installed.**)**
       `R/occasion_length_scan.R` uses a hand-written likelihood with no standard errors,
       no effort covariate and one p for every station. Refit with `unmarked::occu()`
       (SEs, `effort` as a detection covariate) and confirm the occasion-length choice
