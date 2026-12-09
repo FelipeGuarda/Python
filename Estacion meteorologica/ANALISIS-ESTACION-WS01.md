@@ -2,6 +2,23 @@
 
 **Estación Meteorológica Bosque Pehuén · Campbell CR800 s/n 42107**
 
+> **⚠ Superseded document (notice added 2026-12-09).** This audit dates from 2026-09-09. The
+> current source is `GeoMountains/FICHA-TECNICA-WS01.md` (v1.1), whose figures come from
+> `GeoMountains/registry_report.json`. **Do not cite figures from this document without checking them there.**
+> Claims in this audit that have been withdrawn:
+>
+> | This document says | Current |
+> |---|---|
+> | Real 12 h gap on 2023-07-12/13 | Not a gap: it is the +11:45 clock jump (`RECORD` 179607). The counter is contiguous from 11138 to 250834 |
+> | Clock ~2 h behind from 2023-07-13 to ≈2023-10-10 | Clock **11:45:00 ahead** from `RECORD` 179607 to 187672 (8,066 records), corrected in the delivered CSV |
+> | Completeness 99.98 %; 2023 = 34,993 records | 99.9985 % of the 2018-09-21 → 2026-04-13 grid; 2023 = 35,040. Only 4 slots missing (2025-09-07 00:00–00:45) |
+> | April DST gaps in the pipeline copy | 4 records lost in April **and** 4 in September, by different mechanisms (see `GeoMountains/` README) |
+>
+> **New open finding (2026-12-09):** the 2025-07-23 → 2026-04-13 stretch, which exists only in
+> the pipeline copy and has no `RECORD`, shows solar noon shifted by ≈ +10 to +20 min relative to
+> the same months in 2018–2024. Treat its time reference as **unverified** until `Table1` is
+> downloaded from the logger and its clock is read against a reference time.
+
 | | |
 |---|---|
 | Compiled | 2026-09-09 |

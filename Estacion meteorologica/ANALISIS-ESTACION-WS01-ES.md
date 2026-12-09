@@ -2,6 +2,23 @@
 
 **Estación Meteorológica Bosque Pehuén · Campbell CR800 n.º de serie 42107**
 
+> **⚠ Documento reemplazado (aviso agregado el 2026-12-09).** Esta auditoría es del 2026-09-09
+> y la fuente vigente es `GeoMountains/FICHA-TECNICA-WS01.md` (v1.1), cuyas cifras salen de
+> `GeoMountains/registry_report.json`. **No citar cifras de este documento sin cotejarlas allí.**
+> Afirmaciones de esta auditoría que quedaron retiradas:
+>
+> | Aquí dice | Lo vigente |
+> |---|---|
+> | Hueco real de 12 h el 2023-07-12/13 | No es un hueco: es el salto de reloj de +11:45 (`RECORD` 179607). El contador corre contiguo de 11138 a 250834 |
+> | Reloj ~2 h atrasado entre 2023-07-13 y ≈2023-10-10 | Reloj **adelantado 11:45:00** entre `RECORD` 179607 y 187672 (8.066 registros), corregido en el CSV entregado |
+> | Completitud 99,98 %; 2023 = 34.993 registros | 99,9985 % de la grilla 2018-09-21 → 2026-04-13; 2023 = 35.040. Faltan sólo 4 slots (2025-09-07 00:00–00:45) |
+> | Huecos de abril por DST en la copia del pipeline | Pérdida de 4 registros en abril **y** 4 en septiembre, por mecanismos distintos (README de `GeoMountains/`) |
+>
+> **Hallazgo nuevo pendiente (2026-12-09):** el tramo 2025-07-23 → 2026-04-13, que existe sólo
+> en la copia del pipeline y no tiene `RECORD`, muestra un mediodía solar desplazado
+> ≈ +10 a +20 min respecto de los mismos meses de 2018–2024. Tratar su referencia horaria como
+> **no verificada** hasta descargar `Table1` del datalogger y leer su reloj contra una hora de referencia.
+
 | | |
 |---|---|
 | Fecha | 2026-09-09 |

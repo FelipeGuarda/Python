@@ -1,0 +1,942 @@
+{
+  "generado": "2026-12-09 10:55 -0300",
+  "estacion": {
+    "id": "WS-01",
+    "lat": -39.453642,
+    "lon": -71.733092,
+    "logger": "CR800 s/n 42107",
+    "altitud_m": "1223 (provisional, API Open-Meteo; ficha §1.4)"
+  },
+  "productor": {
+    "csv_filas": 265038,
+    "cobertura": {
+      "first": "2018-09-21T16:45:00-03:00",
+      "last": "2026-04-13T13:00:00-03:00",
+      "grid_slots": 265042,
+      "records": 265038,
+      "missing_slots": 4,
+      "completeness_pct": 99.9985,
+      "missing_runs": [
+        {
+          "from": "2025-09-07 00:00:00",
+          "to": "2025-09-07 00:45:00",
+          "slots": 4
+        }
+      ]
+    },
+    "reloj": {
+      "offset": "UTC-03:00",
+      "daylight_saving": false,
+      "events": [
+        {
+          "first_record": 179607,
+          "last_record": 187672,
+          "correction_applied": "-11:45:00",
+          "note": "Reloj adelantado 11:45:00. Salto +11:45 en REC 179607 (estampado 2023-07-13 01:45), corregido -11:45 en REC 187673 (estampado 2023-10-04 14:30)."
+        }
+      ],
+      "records_corrected": 8066
+    },
+    "defectos_conocidos": [
+      {
+        "window": "2025-09-07 00:00 a 01:00",
+        "defect": "Faltan los cuatro registros de 00:00 a 00:45, y el registro de 01:00 no corresponde a esa hora.",
+        "evidence": "Mecanismo confirmado en el codigo y reproducido: tz_utils.py localiza con nonexistent='shift_forward', de modo que las cuatro estampas inexistentes de 00:00-00:45 y la real de 01:00 caen sobre un mismo instante UTC, y la clave primaria (station_id, timestamp) deja una de las cinco. Verificado sobre 2019-09-08 (RECORD 44863-44867 -> 2019-09-08 04:00Z) y medido en las cinco transiciones de septiembre contrastables contra los volcados TOA5 (2019, 2020, 2021, 2022, 2024). Los volcados no alcanzan al 2025-09-07, asi que aqui el patron solo se puede declarar.",
+        "recovery": "Descargar Table1 del datalogger recupera los cinco registros con su RECORD. El anillo guarda 495,8 dias, de modo que si el logger siguio escribiendo la fila mas antigua de este tramo (2025-07-23 13:00) se sobrescribe hacia 2026-12-01."
+      }
+    ],
+    "tramo_pipeline_registros": 25341
+  },
+  "toa5": {
+    "archivos": [
+      {
+        "archivo": "CR800Series_Table 01122020_11042022.dat",
+        "formato": "TOA5",
+        "nombre_estacion": "CR800Series_2",
+        "logger": "CR800",
+        "serie": "42107",
+        "os": "CR800.Std.31.03",
+        "programa": "CPU:estacion_tres_hermanas.CR8",
+        "firma": "10101",
+        "tabla": "Table1",
+        "primer_registro": "2020-12-01 18:00:00",
+        "ultimo_registro": "2022-04-11 13:45:00",
+        "record_min": 88135,
+        "record_max": 135734,
+        "filas": 47600,
+        "columnas_datos": 38
+      },
+      {
+        "archivo": "CR800Series_Table 03082021_12122022.dat",
+        "formato": "TOA5",
+        "nombre_estacion": "CR800Series",
+        "logger": "CR800",
+        "serie": "42107",
+        "os": "CR800.Std.31.03",
+        "programa": "CPU:estacion_tres_hermanas.CR8",
+        "firma": "10101",
+        "tabla": "Table1",
+        "primer_registro": "2021-08-03 21:15:00",
+        "ultimo_registro": "2022-12-12 17:00:00",
+        "record_min": 111668,
+        "record_max": 159267,
+        "filas": 47600,
+        "columnas_datos": 38
+      },
+      {
+        "archivo": "CR800Series_Table 08112022_18032024.dat",
+        "formato": "TOA5",
+        "nombre_estacion": "CR800Series_2",
+        "logger": "CR800",
+        "serie": "42107",
+        "os": "CR800.Std.31.03",
+        "programa": "CPU:estacion_tres_hermanas.CR8",
+        "firma": "10101",
+        "tabla": "Table1",
+        "primer_registro": "2022-11-08 21:00:00",
+        "ultimo_registro": "2024-03-18 16:45:00",
+        "record_min": 156019,
+        "record_max": 203618,
+        "filas": 47600,
+        "columnas_datos": 38
+      },
+      {
+        "archivo": "CR800Series_Table 14012023_24052024.dat",
+        "formato": "TOA5",
+        "nombre_estacion": "CR800Series BP",
+        "logger": "CR800",
+        "serie": "42107",
+        "os": "CR800.Std.31.03",
+        "programa": "CPU:estacion_tres_hermanas.CR8",
+        "firma": "10101",
+        "tabla": "Table1",
+        "primer_registro": "2023-01-14 18:15:00",
+        "ultimo_registro": "2024-05-24 14:00:00",
+        "record_min": 162440,
+        "record_max": 210039,
+        "filas": 47600,
+        "columnas_datos": 38
+      },
+      {
+        "archivo": "CR800Series_Table 14032024_23072025.dat",
+        "formato": "TOA5",
+        "nombre_estacion": "CR800Series BP",
+        "logger": "CR800",
+        "serie": "42107",
+        "os": "CR800.Std.31.03",
+        "programa": "CPU:estacion_tres_hermanas.CR8",
+        "firma": "10101",
+        "tabla": "Table1",
+        "primer_registro": "2024-03-14 17:00:00",
+        "ultimo_registro": "2025-07-23 12:45:00",
+        "record_min": 203235,
+        "record_max": 250834,
+        "filas": 47600,
+        "columnas_datos": 38
+      },
+      {
+        "archivo": "CR800Series_Table 21092018_30012020.dat",
+        "formato": "TOA5",
+        "nombre_estacion": "CR800Series",
+        "logger": "CR800",
+        "serie": "42107",
+        "os": "CR800.Std.31.03",
+        "programa": "CPU:estacion_tres_hermanas.CR8",
+        "firma": "10101",
+        "tabla": "Table1",
+        "primer_registro": "2018-09-21 16:45:00",
+        "ultimo_registro": "2020-01-30 12:30:00",
+        "record_min": 11138,
+        "record_max": 58737,
+        "filas": 47600,
+        "columnas_datos": 38
+      },
+      {
+        "archivo": "CR800Series_Table1_13092019_21012021.dat",
+        "formato": "TOA5",
+        "nombre_estacion": "CR800Series_2",
+        "logger": "CR800",
+        "serie": "42107",
+        "os": "CR800.Std.31.03",
+        "programa": "CPU:estacion_tres_hermanas.CR8",
+        "firma": "10101",
+        "tabla": "Table1",
+        "primer_registro": "2019-09-13 23:30:00",
+        "ultimo_registro": "2021-01-21 19:15:00",
+        "record_min": 45437,
+        "record_max": 93036,
+        "filas": 47600,
+        "columnas_datos": 38
+      }
+    ],
+    "filas_crudas": 333200,
+    "records_unicos": 239697,
+    "filas_duplicadas": 93503,
+    "records_duplicados_con_valores_distintos": 0,
+    "unidades_en_blanco": [
+      "DT_Avg",
+      "DT_Max",
+      "DT_Min",
+      "Q_Max",
+      "Q_Min",
+      "TCDT_Max",
+      "TCDT_Min",
+      "albedo_Avg",
+      "incomingLW_Avg",
+      "incomingSW_Avg",
+      "outgoingLW_Avg",
+      "outgoingSW_Avg"
+    ],
+    "procesamiento_por_columna": {
+      "AirTC_Max": "Max",
+      "AirTC_Avg": "Avg",
+      "AirTC_Min": "Min",
+      "RH_Max": "Max",
+      "RH_Avg": "Avg",
+      "RH_Min": "Min",
+      "WS_ms_Max": "Max",
+      "WS_ms_Avg": "Avg",
+      "WS_ms_Min": "Min",
+      "WindDir_Max": "Max",
+      "WindDir_Avg": "Avg",
+      "WindDir_Min": "Min",
+      "WindDir_Std": "Std",
+      "BP_mbar_Avg": "Avg",
+      "T107_10cm_Max": "Max",
+      "T107_10cm_Avg": "Avg",
+      "T107_10cm_Min": "Min",
+      "T107_10cm_Std": "Std",
+      "T107_50cm_Max": "Max",
+      "T107_50cm_Avg": "Avg",
+      "T107_50cm_Min": "Min",
+      "T107_50cm_Std": "Std",
+      "Rain_mm_Tot": "Tot",
+      "PTemp_C_Avg": "Avg",
+      "PtoRocio_Avg": "Avg",
+      "BattV_Min": "Min",
+      "DT_Max": "Max",
+      "DT_Avg": "Avg",
+      "DT_Min": "Min",
+      "Q_Max": "Max",
+      "Q_Min": "Min",
+      "TCDT_Max": "Max",
+      "TCDT_Min": "Min",
+      "incomingLW_Avg": "Avg",
+      "incomingSW_Avg": "Avg",
+      "outgoingLW_Avg": "Avg",
+      "outgoingSW_Avg": "Avg",
+      "albedo_Avg": "Avg"
+    }
+  },
+  "grilla_slots": 265042,
+  "completitud_global": {
+    "temperature_air_c": {
+      "presente_pct": 99.998,
+      "usable_pct": 99.998
+    },
+    "relative_humidity_pct": {
+      "presente_pct": 99.998,
+      "usable_pct": 98.583
+    },
+    "wind_speed_ms": {
+      "presente_pct": 99.998,
+      "usable_pct": 97.924
+    },
+    "wind_direction_deg": {
+      "presente_pct": 99.998,
+      "usable_pct": 97.863
+    },
+    "precipitation_mm": {
+      "presente_pct": 99.998,
+      "usable_pct": 99.998
+    },
+    "soil_temperature_10cm_c": {
+      "presente_pct": 99.998,
+      "usable_pct": 99.997
+    },
+    "soil_temperature_50cm_c": {
+      "presente_pct": 99.998,
+      "usable_pct": 99.998
+    },
+    "solar_radiation_wm2": {
+      "presente_pct": 99.998,
+      "usable_pct": 99.208
+    },
+    "dew_point_c": {
+      "presente_pct": 99.998,
+      "usable_pct": 99.998
+    },
+    "surface_distance_m": {
+      "presente_pct": 33.326,
+      "usable_pct": 33.326
+    }
+  },
+  "completitud_anual_usable": {
+    "temperature_air_c": {
+      "2018": 100.0,
+      "2019": 100.0,
+      "2020": 100.0,
+      "2021": 100.0,
+      "2022": 100.0,
+      "2023": 100.0,
+      "2024": 100.0,
+      "2025": 99.99,
+      "2026": 100.0
+    },
+    "relative_humidity_pct": {
+      "2018": 100.0,
+      "2019": 99.9,
+      "2020": 100.0,
+      "2021": 99.93,
+      "2022": 99.78,
+      "2023": 97.59,
+      "2024": 98.06,
+      "2025": 96.08,
+      "2026": 92.71
+    },
+    "wind_speed_ms": {
+      "2018": 99.47,
+      "2019": 97.21,
+      "2020": 97.68,
+      "2021": 98.8,
+      "2022": 97.25,
+      "2023": 98.17,
+      "2024": 97.21,
+      "2025": 98.14,
+      "2026": 99.97
+    },
+    "wind_direction_deg": {
+      "2018": 99.42,
+      "2019": 97.18,
+      "2020": 97.57,
+      "2021": 98.76,
+      "2022": 97.19,
+      "2023": 98.13,
+      "2024": 97.11,
+      "2025": 98.09,
+      "2026": 99.96
+    },
+    "precipitation_mm": {
+      "2018": 100.0,
+      "2019": 100.0,
+      "2020": 100.0,
+      "2021": 100.0,
+      "2022": 100.0,
+      "2023": 100.0,
+      "2024": 100.0,
+      "2025": 99.99,
+      "2026": 100.0
+    },
+    "soil_temperature_10cm_c": {
+      "2018": 100.0,
+      "2019": 100.0,
+      "2020": 100.0,
+      "2021": 100.0,
+      "2022": 100.0,
+      "2023": 99.99,
+      "2024": 100.0,
+      "2025": 99.99,
+      "2026": 100.0
+    },
+    "soil_temperature_50cm_c": {
+      "2018": 100.0,
+      "2019": 100.0,
+      "2020": 100.0,
+      "2021": 100.0,
+      "2022": 100.0,
+      "2023": 100.0,
+      "2024": 100.0,
+      "2025": 99.99,
+      "2026": 100.0
+    },
+    "solar_radiation_wm2": {
+      "2018": 99.72,
+      "2019": 99.44,
+      "2020": 99.28,
+      "2021": 99.77,
+      "2022": 99.15,
+      "2023": 99.41,
+      "2024": 98.92,
+      "2025": 98.73,
+      "2026": 97.78
+    },
+    "dew_point_c": {
+      "2018": 100.0,
+      "2019": 100.0,
+      "2020": 100.0,
+      "2021": 100.0,
+      "2022": 100.0,
+      "2023": 100.0,
+      "2024": 100.0,
+      "2025": 99.99,
+      "2026": 100.0
+    },
+    "surface_distance_m": {
+      "2018": 100.0,
+      "2019": 100.0,
+      "2020": 99.79,
+      "2021": 24.26,
+      "2022": 0.0,
+      "2023": 0.0,
+      "2024": 0.0,
+      "2025": 0.0,
+      "2026": 0.0
+    }
+  },
+  "registros_sin_bandera_dura_excl_sr50_pct": 95.912,
+  "vacios_top": [
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-09-05 11:15:00",
+      "fin": "2026-04-13 13:00:00",
+      "slots": 161384,
+      "horas": 40346.0
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-09-05 11:15:00",
+      "fin": "2026-04-13 13:00:00",
+      "slots": 161384,
+      "horas": 40346.0
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-05-19 08:15:00",
+      "fin": "2021-06-08 09:30:00",
+      "slots": 1926,
+      "horas": 481.5
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-05-19 08:15:00",
+      "fin": "2021-06-08 09:30:00",
+      "slots": 1926,
+      "horas": 481.5
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-07-28 12:15:00",
+      "fin": "2021-08-16 01:45:00",
+      "slots": 1783,
+      "horas": 445.75
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-07-28 12:15:00",
+      "fin": "2021-08-16 01:45:00",
+      "slots": 1783,
+      "horas": 445.75
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-08-21 12:30:00",
+      "fin": "2021-09-05 10:15:00",
+      "slots": 1432,
+      "horas": 358.0
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-08-21 12:30:00",
+      "fin": "2021-09-05 10:15:00",
+      "slots": 1432,
+      "horas": 358.0
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-05-08 20:15:00",
+      "fin": "2021-05-19 06:30:00",
+      "slots": 1002,
+      "horas": 250.5
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-05-08 20:15:00",
+      "fin": "2021-05-19 06:30:00",
+      "slots": 1002,
+      "horas": 250.5
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-06-10 20:00:00",
+      "fin": "2021-06-21 06:00:00",
+      "slots": 1001,
+      "horas": 250.25
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-06-10 20:00:00",
+      "fin": "2021-06-21 06:00:00",
+      "slots": 1001,
+      "horas": 250.25
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-06-24 20:15:00",
+      "fin": "2021-06-29 13:30:00",
+      "slots": 454,
+      "horas": 113.5
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-06-24 20:15:00",
+      "fin": "2021-06-29 13:30:00",
+      "slots": 454,
+      "horas": 113.5
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-07-09 00:15:00",
+      "fin": "2021-07-13 17:00:00",
+      "slots": 452,
+      "horas": 113.0
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-07-09 00:15:00",
+      "fin": "2021-07-13 17:00:00",
+      "slots": 452,
+      "horas": 113.0
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-04-12 08:45:00",
+      "fin": "2021-04-16 01:30:00",
+      "slots": 356,
+      "horas": 89.0
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-04-12 08:45:00",
+      "fin": "2021-04-16 01:30:00",
+      "slots": 356,
+      "horas": 89.0
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-04-05 17:15:00",
+      "fin": "2021-04-08 12:15:00",
+      "slots": 269,
+      "horas": 67.25
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-04-05 17:15:00",
+      "fin": "2021-04-08 12:15:00",
+      "slots": 269,
+      "horas": 67.25
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-05-06 01:45:00",
+      "fin": "2021-05-08 19:00:00",
+      "slots": 262,
+      "horas": 65.5
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-05-06 01:45:00",
+      "fin": "2021-05-08 19:00:00",
+      "slots": 262,
+      "horas": 65.5
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "no_usable",
+      "inicio": "2021-08-16 06:30:00",
+      "fin": "2021-08-18 22:00:00",
+      "slots": 255,
+      "horas": 63.75
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-08-16 06:30:00",
+      "fin": "2021-08-18 22:00:00",
+      "slots": 255,
+      "horas": 63.75
+    },
+    {
+      "variable": "surface_distance_m",
+      "tipo": "ausente",
+      "inicio": "2021-07-22 18:00:00",
+      "fin": "2021-07-25 09:15:00",
+      "slots": 254,
+      "horas": 63.5
+    }
+  ],
+  "reloj": {
+    "residuo_mediano_global_min": -0.2,
+    "residuo_iqr_min": [
+      -9.9,
+      4.0
+    ],
+    "residuo_mediano_por_fuente_meses_validos": {
+      "logger": 0.2,
+      "pipeline": 11.0
+    },
+    "ventana_2023_corregida_residuo_min": -3.7,
+    "anomalia_std_meses_validos_linea_base_min": 2.1,
+    "meses_en_alerta": {
+      "2025-10": 17.5,
+      "2025-11": 13.5,
+      "2025-12": 14.2,
+      "2026-02": 14.1,
+      "2026-03": 9.6,
+      "2026-04": 19.1
+    },
+    "hipotesis": {
+      "UTC-3": -0.2,
+      "UTC-4": 59.8,
+      "UTC+0": -180.2
+    },
+    "pasos_entre_estampas": {
+      "0 days 00:15:00": 265036,
+      "0 days 01:15:00": 1
+    }
+  },
+  "banderas": [
+    {
+      "variable": "temperature_air_c",
+      "bandera": "step",
+      "bit": 2,
+      "n": 1,
+      "pct": 0.0
+    },
+    {
+      "variable": "temperature_air_c",
+      "bandera": "clock_unverified",
+      "bit": 32,
+      "n": 25341,
+      "pct": 9.561
+    },
+    {
+      "variable": "temperature_air_c",
+      "bandera": "clock_corrected",
+      "bit": 64,
+      "n": 8066,
+      "pct": 3.043
+    },
+    {
+      "variable": "relative_humidity_pct",
+      "bandera": "step",
+      "bit": 2,
+      "n": 2,
+      "pct": 0.001
+    },
+    {
+      "variable": "relative_humidity_pct",
+      "bandera": "persistence",
+      "bit": 4,
+      "n": 3749,
+      "pct": 1.415
+    },
+    {
+      "variable": "relative_humidity_pct",
+      "bandera": "clock_unverified",
+      "bit": 32,
+      "n": 25341,
+      "pct": 9.561
+    },
+    {
+      "variable": "relative_humidity_pct",
+      "bandera": "clock_corrected",
+      "bit": 64,
+      "n": 8066,
+      "pct": 3.043
+    },
+    {
+      "variable": "relative_humidity_pct",
+      "bandera": "saturation",
+      "bit": 512,
+      "n": 40707,
+      "pct": 15.359
+    },
+    {
+      "variable": "wind_speed_ms",
+      "bandera": "persistence",
+      "bit": 4,
+      "n": 1810,
+      "pct": 0.683
+    },
+    {
+      "variable": "wind_speed_ms",
+      "bandera": "consistency",
+      "bit": 8,
+      "n": 5396,
+      "pct": 2.036
+    },
+    {
+      "variable": "wind_speed_ms",
+      "bandera": "clock_unverified",
+      "bit": 32,
+      "n": 25341,
+      "pct": 9.561
+    },
+    {
+      "variable": "wind_speed_ms",
+      "bandera": "clock_corrected",
+      "bit": 64,
+      "n": 8066,
+      "pct": 3.043
+    },
+    {
+      "variable": "wind_direction_deg",
+      "bandera": "consistency",
+      "bit": 8,
+      "n": 5661,
+      "pct": 2.136
+    },
+    {
+      "variable": "wind_direction_deg",
+      "bandera": "clock_unverified",
+      "bit": 32,
+      "n": 25341,
+      "pct": 9.561
+    },
+    {
+      "variable": "wind_direction_deg",
+      "bandera": "clock_corrected",
+      "bit": 64,
+      "n": 8066,
+      "pct": 3.043
+    },
+    {
+      "variable": "precipitation_mm",
+      "bandera": "clock_unverified",
+      "bit": 32,
+      "n": 25341,
+      "pct": 9.561
+    },
+    {
+      "variable": "precipitation_mm",
+      "bandera": "clock_corrected",
+      "bit": 64,
+      "n": 8066,
+      "pct": 3.043
+    },
+    {
+      "variable": "precipitation_mm",
+      "bandera": "snow_suspect",
+      "bit": 128,
+      "n": 17779,
+      "pct": 6.708
+    },
+    {
+      "variable": "soil_temperature_10cm_c",
+      "bandera": "step",
+      "bit": 2,
+      "n": 3,
+      "pct": 0.001
+    },
+    {
+      "variable": "soil_temperature_10cm_c",
+      "bandera": "clock_unverified",
+      "bit": 32,
+      "n": 25341,
+      "pct": 9.561
+    },
+    {
+      "variable": "soil_temperature_10cm_c",
+      "bandera": "clock_corrected",
+      "bit": 64,
+      "n": 8066,
+      "pct": 3.043
+    },
+    {
+      "variable": "soil_temperature_50cm_c",
+      "bandera": "clock_unverified",
+      "bit": 32,
+      "n": 25341,
+      "pct": 9.561
+    },
+    {
+      "variable": "soil_temperature_50cm_c",
+      "bandera": "clock_corrected",
+      "bit": 64,
+      "n": 8066,
+      "pct": 3.043
+    },
+    {
+      "variable": "solar_radiation_wm2",
+      "bandera": "range",
+      "bit": 1,
+      "n": 2096,
+      "pct": 0.791
+    },
+    {
+      "variable": "solar_radiation_wm2",
+      "bandera": "consistency",
+      "bit": 8,
+      "n": 9,
+      "pct": 0.003
+    },
+    {
+      "variable": "solar_radiation_wm2",
+      "bandera": "clock_unverified",
+      "bit": 32,
+      "n": 25341,
+      "pct": 9.561
+    },
+    {
+      "variable": "solar_radiation_wm2",
+      "bandera": "clock_corrected",
+      "bit": 64,
+      "n": 8066,
+      "pct": 3.043
+    },
+    {
+      "variable": "dew_point_c",
+      "bandera": "clock_unverified",
+      "bit": 32,
+      "n": 25341,
+      "pct": 9.561
+    },
+    {
+      "variable": "dew_point_c",
+      "bandera": "clock_corrected",
+      "bit": 64,
+      "n": 8066,
+      "pct": 3.043
+    },
+    {
+      "variable": "surface_distance_m",
+      "bandera": "clock_unverified",
+      "bit": 32,
+      "n": 25341,
+      "pct": 9.561
+    },
+    {
+      "variable": "surface_distance_m",
+      "bandera": "clock_corrected",
+      "bit": 64,
+      "n": 8066,
+      "pct": 3.043
+    },
+    {
+      "variable": "surface_distance_m",
+      "bandera": "out_of_service",
+      "bit": 256,
+      "n": 176711,
+      "pct": 66.674
+    }
+  ],
+  "precipitacion": {
+    "total_mm": 15805.9,
+    "sospecha_nieve_mm": 6847.1,
+    "sospecha_nieve_pct_del_total": 43.3,
+    "sospecha_en_ventana_sr50_mm": 2777.3,
+    "de_ella_con_nieve_en_suelo_sr50_mm": 1474.0,
+    "criterio_nieve_en_suelo": "DT_Avg < referencia nov-2018 (invierno 2019) − 0,10 m (registry_report.json → sr50_reference)"
+  },
+  "energia": {
+    "bateria_min_v": 12.52,
+    "bateria_p01_v": 12.64,
+    "panel_t_min_c": -10.34,
+    "panel_t_max_c": 37.09,
+    "registros_con_bandera_power": 0
+  },
+  "descriptivos_usables": {
+    "temperature_air_c": {
+      "n": 265037.0,
+      "min": -11.57,
+      "p01": -3.164,
+      "mediana": 6.549,
+      "p99": 24.61,
+      "max": 33.33
+    },
+    "relative_humidity_pct": {
+      "n": 261287.0,
+      "min": 3.736,
+      "p01": 16.8,
+      "mediana": 78.22,
+      "p99": 100.0,
+      "max": 100.0
+    },
+    "wind_speed_ms": {
+      "n": 259540.0,
+      "min": 0.0,
+      "p01": 0.106,
+      "mediana": 1.64,
+      "p99": 5.563,
+      "max": 9.31
+    },
+    "wind_direction_deg": {
+      "n": 259377.0,
+      "min": 13.52,
+      "p01": 71.288,
+      "mediana": 195.6,
+      "p99": 296.3,
+      "max": 330.8
+    },
+    "precipitation_mm": {
+      "n": 265038.0,
+      "min": 0.0,
+      "p01": 0.0,
+      "mediana": 0.0,
+      "p99": 1.1,
+      "max": 16.4
+    },
+    "soil_temperature_10cm_c": {
+      "n": 265035.0,
+      "min": 0.024,
+      "p01": 0.048,
+      "mediana": 9.15,
+      "p99": 21.9,
+      "max": 24.94
+    },
+    "soil_temperature_50cm_c": {
+      "n": 265038.0,
+      "min": 0.062,
+      "p01": 0.167,
+      "mediana": 8.51,
+      "p99": 15.88,
+      "max": 16.87
+    },
+    "solar_radiation_wm2": {
+      "n": 262942.0,
+      "min": -10.0,
+      "p01": -4.393,
+      "mediana": 0.325,
+      "p99": 948.59,
+      "max": 1308.0
+    },
+    "dew_point_c": {
+      "n": 265038.0,
+      "min": -32.38,
+      "p01": -13.07,
+      "mediana": 2.058,
+      "p99": 12.14,
+      "max": 17.0
+    },
+    "surface_distance_m": {
+      "n": 88327.0,
+      "min": 0.008,
+      "p01": 0.059,
+      "mediana": 2.55,
+      "p99": 2.661,
+      "max": 2.895
+    }
+  }
+}
