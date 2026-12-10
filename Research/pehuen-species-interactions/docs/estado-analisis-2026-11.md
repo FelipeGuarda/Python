@@ -1,7 +1,7 @@
 ---
 title: "Interacciones de especies en Bosque Pehuén: estado del análisis"
 subtitle: "Documento interno — fototrampeo, octubre 2024 a mayo 2026"
-date: "16 de octubre de 2026 (actualizado el 12 de noviembre de 2026)"
+date: "16 de octubre de 2026 (actualizado el 10 de diciembre de 2026)"
 lang: es
 ---
 
@@ -18,7 +18,7 @@ después.
 | Pregunta | Estado | Lo principal hasta ahora |
 |---|---|---|
 | (i) Tasas de detección | **Hecho** | La **liebre** cae fuertemente desde diciembre de 2025 en las estaciones con reloj válido, pero sigue presente en CT18, cuyo reloj falló (sección 2.2) |
-| (ii) Patrones espaciales | **Parcial** | Descriptivo. Modelos de ocupación preliminares, todavía no citables (sección 3.2) |
+| (ii) Patrones espaciales | **Parcial** | Descriptivo hecho. Los modelos de ocupación ya se pueden citar (sección 3.2). **La altitud no muestra un efecto detectable** en el uso de sitios del culpeo, la liebre ni el perro, aunque con 25 estaciones solo se detectaría un efecto fuerte (sección 3.3) |
 | (iii) Patrones temporales | **Hecho** | **Los nativos coinciden poco en el horario con el perro**, en los dos marcos de tiempo, y el resultado resiste todas las pruebas de sensibilidad (secciones 4.3 y 4.5). El culpeo mantiene su horario respecto del sol durante todo el año (sección 4.4) |
 | (iv) Espacio y tiempo juntos | **No iniciado** | Es el principal vacío del proyecto (sección 5) |
 
@@ -26,7 +26,9 @@ El resultado más sólido es temporal: el culpeo y la güiña son nocturnos y el
 estrictamente diurno. Se mantiene al cambiar el umbral de independencia, al quitar las
 estaciones más cargadas o las cercanas a las casas de los guardaparques, y al quitar
 cualquier estación por separado (sección 4.5). Todavía no sabemos si es evitación o solo el
-horario propio del perro.
+horario propio del perro. Además, casi todos los perros registrados son los del guardaparque
+en jornadas de terreno, así que "nativos × perro" se lee mejor como "nativos × presencia del
+equipo" (sección 6).
 
 El hallazgo que más pide explicación es la liebre. Era la segunda especie más registrada.
 Desde diciembre de 2025 deja de aparecer en las cámaras con reloj válido, que siguen
@@ -58,7 +60,7 @@ el horario. Este documento la trata como pregunta (iv):
 movimiento** de animales. Y **"selección de hábitat"** (uso del hábitat en relación con lo
 disponible) requiere describir el hábitat de cada cámara, cosa que todavía no se ha hecho. Por
 eso la pregunta (ii) se trata hoy como **uso de sitios y distribución**, y la selección de
-hábitat aparece entre los métodos posibles (sección 3.3).
+hábitat aparece entre los métodos posibles (sección 3.4).
 
 Cada sección sigue el mismo orden: **qué se hizo** (con una breve descripción del método),
 **qué muestra**, **qué se podría hacer** y **qué requiere**.
@@ -419,7 +421,9 @@ arreglo.
 
 # 3. Pregunta (ii): patrones espaciales (uso de sitios y distribución)
 
-**Estado: parcial.** Lo descriptivo está hecho. Los modelos de ocupación son preliminares.
+**Estado: parcial.** Lo descriptivo está hecho. Los modelos de ocupación sin covariables ya se
+pueden citar, y está hecho el primer modelo con covariable (altitud). Faltan la actividad
+humana como covariable y el modelo de Royle–Nichols para la liebre.
 
 ## 3.1 Qué se hizo: descripción
 
@@ -442,7 +446,7 @@ arreglo.
 - Los registros en general están **concentrados**: CT03 y CT09 reúnen el 33 % de los eventos
   (sección 1.3).
 
-## 3.2 Qué se hizo: ocupación (preliminar)
+## 3.2 Qué se hizo: ocupación sin covariables
 
 Que una especie no aparezca en una cámara no prueba que no use ese lugar. Puede haber pasado
 sin ser fotografiada.
@@ -481,14 +485,51 @@ ocasión solo reparte la misma información de otra manera.
 - **Puma, güiña y jabalí no se pueden modelar así.** Se detectan en 0 a 4 estaciones por
   temporada.
 
-> **Estos valores todavía no se pueden citar.** Se ajustaron con un cálculo propio, sin
-> errores estándar. Falta ajustarlos con el paquete estándar (`unmarked`), con altitud como
-> covariable.
+> **Estos valores ya se pueden citar.** Se calcularon primero con un programa propio. Luego
+> se repitieron con `unmarked`, el paquete estándar para estos modelos, y los 45 ajustes
+> comparables dieron lo mismo (la mayor diferencia es 0,0006). Al citarlos hay que nombrar el
+> modelo: ψ y p constantes, ocasiones de 14 días. Los intervalos de confianza de ψ todavía no
+> están tabulados.
+>
+> Si en vez de una p constante la detección depende de los días que la cámara funcionó en
+> cada ocasión, el culpeo no cambia (ψ 0,54) pero el perro baja de 0,41 a 0,35. Es otra señal
+> de que el valor del perro depende del modelo.
 
-## 3.3 Qué se podría hacer
+## 3.3 Qué se hizo: ocupación con altitud
 
-- **Ocupación con covariables, bien ajustada.** Ajustar culpeo y liebre con `unmarked`, con
-  altitud y descriptores de hábitat por cámara en ψ, y el esfuerzo en p. Con descriptores de
+**Pregunta.** ¿Usa cada especie más las estaciones altas o las bajas? Las estaciones van de
+861 a 1.408 m.
+
+**Método.** Para cada especie y temporada se comparan dos modelos en `unmarked`: uno con ψ
+constante y otro con ψ que cambia con la altitud. En los dos, la detección depende de cuántos
+días funcionó la cámara en cada ocasión. Se ajustó con ocasiones de 14 y de 7 días, con todas
+las estaciones y sin CT09 ni CT19 (las cercanas a las casas de los guardaparques). Un ajuste
+cuenta solo si la especie se detectó en al menos 3 estaciones y el modelo no queda en un
+borde. El método se probó antes con datos simulados sobre las altitudes reales: recupera el
+efecto sin sesgo importante y su intervalo de 95 % contiene el valor verdadero en el 98 % de
+los casos.
+
+**Qué muestra.**
+
+- **Zorro culpeo**, 7 temporadas: el efecto de la altitud va de −0,78 a +0,33 (escala logit,
+  por cada 100 m). Todos los intervalos de 95 % incluyen el cero. En ninguna temporada el
+  modelo con altitud es mejor que el modelo sin ella.
+- **Liebre** (3 temporadas utilizables) y **perro** (4): sin tendencia, con intervalos muy
+  anchos.
+- **Sin CT09 ni CT19** la conclusión no cambia.
+
+![Efecto de la altitud sobre ψ por especie y temporada.](../figures/10_occupancy_altitude.png)
+
+**Cómo leerlo.** "No se detectó un efecto" no es lo mismo que "no hay efecto". Con unas 25
+estaciones, el error del coeficiente es de unos 0,6 por cada desviación estándar de altitud
+(unos 139 m). Solo un cambio fuerte del uso con la altitud habría salido. Los ajustes de liebre
+y perro en varias temporadas no se pudieron usar porque la especie se detectó en 1 o 2
+estaciones.
+
+## 3.4 Qué se podría hacer
+
+- **Ocupación con más covariables.** Agregar a la altitud los descriptores de hábitat por
+  cámara en ψ. Con descriptores de
   hábitat, esto es lo que permite hablar de **selección de hábitat**: si ψ sube o baja con
   la cobertura, el tipo de bosque o la distancia a senderos. Requiere levantar los
   descriptores de hábitat de cada estación.
@@ -497,7 +538,11 @@ ocasión solo reparte la misma información de otra manera.
   seguido. Se ajusta al caso de CT09.
 - **Actividad humana como covariable.** Las 1.674 imágenes de personas y vehículos dan una
   medida de uso humano por estación. Puede explicar la presencia del perro y, en la pregunta
-  (iv), la nocturnidad de los nativos.
+  (iv), la nocturnidad de los nativos. Las imágenes ya están cargadas en el análisis. Falta
+  decidir cómo medir el índice: eventos por 100 días-cámara o proporción de días con
+  presencia. Cerca del 58 % de las imágenes de personas caen en días de instalación o retiro
+  de cámaras, así que el índice mide sobre todo **presencia del equipo**, no visitas del
+  público (la reserva está cerrada al público).
 
 **Métodos que conviene excluir explícitamente, citando por qué:**
 
@@ -735,8 +780,13 @@ comparten: culpeo × liebre (138 y 112), culpeo × perro (140 y 46) y liebre × 
 
 - **Actividad según el sitio.** Comparar la curva de actividad del culpeo en estaciones con y
   sin perro, con el mismo método de la sección 4.1. Si el culpeo es más nocturno donde hay
-  perros, hay indicio de desplazamiento. La actividad humana por estación (sección 3.3) puede
+  perros, hay indicio de desplazamiento. La actividad humana por estación (sección 3.4) puede
   entrar del mismo modo.
+- **Primer paso, hecho: ¿el perro anda acompañado?** Se cuenta qué eventos de perro tienen
+  una persona o un vehículo en la misma estación a menos de 30 minutos. Por ahora solo 12 de 49
+  eventos lo cumplen, y 14 de los 37 restantes son de CT09. Es un **mínimo**: la medida aún
+  no ve a la persona que aparece en la misma foto del perro, porque esas fotos están
+  pendientes de revisión. Caballo: 0 de 14, 8 de ellos en CT19.
 - **Tiempo entre encuentros.** En las estaciones que comparten ambas especies, medir cuánto
   tarda el culpeo en aparecer después de un perro, y compararlo con lo que pasaría si los
   tiempos fueran al azar. El "azar" se construye **permutando** los registros: se reordenan
@@ -754,10 +804,15 @@ comparten: culpeo × liebre (138 y 112), culpeo × perro (140 y 46) y liebre × 
   resultado describe una **separación de horarios**, no una **evitación**. Que la separación
   resista todas las pruebas de la sección 4.5 la hace más sólida, pero no la convierte en
   evitación. Responderlo es la pregunta (iv).
+- **Que el "perro" sea un perro independiente.** Revisando las imágenes, casi todos los
+  perros son los del guardaparque durante jornadas de terreno. Por eso el resultado "nativos ×
+  perro: Bajo" hay que leerlo como **nativos × presencia del equipo**. La prueba de
+  desplazamiento de la sección 5 es la que puede separar ambas cosas.
 - **Que la liebre ocupa menos territorio que el culpeo.** Se detecta en menos estaciones,
   pero eso puede deberse a una detección desigual entre estaciones. Además faltan
   descriptores del hábitat de cada cámara.
-- **Ningún valor de ocupación (ψ)** hasta reajustarlo con errores estándar.
+- **Que la altitud no importe.** No se detectó un efecto, pero con 25 estaciones solo se
+  detectaría uno fuerte (sección 3.3).
 - **Nada sobre puma, güiña ni jabalí más allá de su presencia.** Están bajo cualquier
   umbral de muestra razonable para modelos.
 - **Que la liebre cambie de horario entre temporadas.** Sus dos mitades del año vienen de
@@ -787,7 +842,7 @@ No son análisis, pero varios análisis dependen de ellas:
   y 2.2).
 - **Altura de cámara.** Registrar la altura exacta por estación en cada visita (sección 2.3).
 - **Descriptores de hábitat por cámara.** Necesarios para la ocupación con covariables y la
-  selección de hábitat (sección 3.3).
+  selección de hábitat (sección 3.4).
 
 ---
 
@@ -797,12 +852,12 @@ En orden de valor frente a lo que los datos permiten:
 
 | # | Qué | Pregunta | Sección |
 |---:|---|---|---|
-| 1 | Ocupación con covariables, bien ajustada (`unmarked`, Royle–Nichols) | (ii) | 3.3 |
+| 1 | Ocupación con covariables (`unmarked`): altitud **hecho**; faltan actividad humana y Royle–Nichols | (ii) | 3.3, 3.4 |
 | 2 | Prueba de si el perro desplaza a los nativos | (iv) | 5 |
 | 3 | Seguimiento de la liebre | (i) | 2.2, 7 |
 | 4 | Recuperar fotos sin hora | (i), (iii) | 1.4, 2.3 |
 | 5 | ~~Cambios de actividad entre temporadas~~ **Hecho** | (iii) | 4.4 |
-| 6 | Usar las imágenes de personas y vehículos | (ii), (iv) | 3.3 |
+| 6 | Usar las imágenes de personas y vehículos: cargadas y primer cálculo de acompañamiento del perro; falta el índice | (ii), (iv) | 3.4, 5 |
 | 7 | Altura de cámara como variable | (i) | 2.3 |
 | 8 | ~~Análisis de sensibilidad~~ **Hecho** (umbral, estaciones y dejar una fuera) | todas | 2.3, 4.5 |
 

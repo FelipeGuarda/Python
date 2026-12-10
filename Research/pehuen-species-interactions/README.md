@@ -554,7 +554,10 @@ sizes. Its "Open items" list is the analysis backlog.
 
 ## Project status
 
-- **Last Updated:** 2026-12-09
+- **Last Updated:** 2026-12-10
+- **What Changed (2026-12-10):** both status documents (`docs/estado-*`, `docs/sintesis-*`) now
+  include B1 (new §3.3, figure 10), the B0.1 values marked citable, the first perro-accompaniment
+  reading (09), and the "perro ≈ team presence" reading. `.docx` re-rendered on Linux (pandoc 3.1.3).
 - **What Changed (2026-12-09):** B1, altitude alone. `r-unmarked` 1.5.2 installed in
   `pehuen-analysis` (conda-forge). New `R/00_occupancy.R`: ψ(.) vs ψ(altitude_m), p(effort),
   covariates z-scored over the whole registry, and a `usable` flag (≥ 3 detecting stations,
@@ -568,7 +571,7 @@ sizes. Its "Open items" list is the analysis backlog.
   altitude effect. Every 95 % CI spans 0, and ψ(altitude) never beats ψ(.) by more than 0 ΔAIC.
   The same holds without the ranger stations.
   **Integration Status:** `In Progress [REMAINING: human-activity index on ψ; Royle–Nichols
-  for liebre; status documents]`.
+  for liebre]`.
   **Blockers/Notes:** with ~25 stations the median SE is ~0.6 logit per SD of altitude
   (~139 m), so only steep gradients are detectable. "No effect found" is not "no effect".
   Perro Verano 2024-25 (14 d) is quasi-separated, yet passes the ±10 rule. `RANGER_STATIONS`

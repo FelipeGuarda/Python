@@ -1,7 +1,7 @@
 ---
 title: "Interacciones de especies en Bosque Pehuén: síntesis del estado del análisis"
 subtitle: "Resumen breve de *estado-analisis-2026-11* — fototrampeo, octubre 2024 a mayo 2026"
-date: "12 de noviembre de 2026"
+date: "10 de diciembre de 2026"
 lang: es
 ---
 
@@ -15,7 +15,7 @@ número.
 | Pregunta | Estado | Lo principal hasta ahora |
 |---|---|---|
 | (i) Tasas de detección | **Hecho** | La liebre cae fuertemente desde diciembre de 2025 en las estaciones con reloj válido, pero sigue presente en CT18 |
-| (ii) Patrones espaciales | **Parcial** | Descriptivo hecho. Ocupación preliminar, todavía no citable |
+| (ii) Patrones espaciales | **Parcial** | Descriptivo hecho. Ocupación citable. La altitud no muestra un efecto detectable (con 25 estaciones solo se vería uno fuerte) |
 | (iii) Patrones temporales | **Hecho** | Los nativos coinciden poco en el horario con el perro, en hora del reloj y en hora solar, y resiste todas las pruebas de sensibilidad. El culpeo mantiene su horario respecto del sol todo el año |
 | (iv) Espacio y tiempo juntos | **No iniciado** | Principal vacío del proyecto |
 
@@ -153,11 +153,12 @@ noviembre–diciembre de 2025 y con los datos de invierno y primavera de 2026.
 | Mapas de presencia y riqueza | Muestra dónde se vio cada especie | Presencia o ausencia y número de especies focales por estación; incluye fotos sin hora | Puma en 8 estaciones | Hecho |
 | Mapas de burbujas | Muestra dónde se concentran los registros | Círculo proporcional a los eventos de cada estación | CT03 y CT09 reúnen el 33 % de los eventos | Hecho |
 | Ocupación ingenua | Proporción de sitios con la especie | Estaciones con al menos un registro / estaciones muestreando | Culpeo 16–44 % por temporada. Perro hasta 5 estaciones | Hecho |
-| Ocupación de una temporada (MacKenzie et al. 2002) | Separa uso del sitio (ψ) de detectabilidad (p) | Historial de detección por ocasiones de 14 días; cálculo propio | Culpeo, invierno 2025: ψ ≈ 0,54, p = 0,20, ingenua 0,40. Perro: ψ 0,41–0,45 con p 0,03–0,08, un resultado que depende más del modelo que de los datos. Puma, güiña y jabalí no se pueden modelar | Preliminar, no citable |
+| Ocupación de una temporada (MacKenzie et al. 2002) | Separa uso del sitio (ψ) de detectabilidad (p) | Historial de detección por ocasiones de 14 días; cálculo propio, confirmado con `unmarked` (45 de 45 ajustes iguales) | Culpeo, invierno 2025: ψ ≈ 0,54, p = 0,20, ingenua 0,40. Perro: ψ 0,41–0,45 con p 0,03–0,08, un resultado que depende más del modelo que de los datos. Puma, güiña y jabalí no se pueden modelar | Hecho, citable (faltan intervalos de ψ) |
 | Largo de la ocasión | Justifica los 14 días | Barrido de 1 a 14 días | ψ estable entre 3 y 14 días (culpeo 0,50–0,54) | Hecho |
-| Ocupación con covariables (`unmarked`) | Valores citables y **selección de hábitat** | ψ en función de la altitud y de descriptores de hábitat; esfuerzo en p | Si el uso sube o baja con la cobertura, el tipo de bosque o los senderos | No hecho; requiere descriptores de hábitat |
+| Ocupación con altitud (`unmarked`) | Muestra si el uso sube o baja con la altitud | ψ constante contra ψ según la altitud; días funcionando en p; 14 y 7 días; con y sin CT09/CT19 | Culpeo (7 temporadas), liebre (3) y perro (4): ningún efecto detectable; todos los intervalos incluyen el cero. Poder bajo: solo se vería un efecto fuerte | Hecho |
+| Ocupación con hábitat (`unmarked`) | **Selección de hábitat** | ψ en función de descriptores de hábitat | Si el uso sube o baja con la cobertura, el tipo de bosque o los senderos | No hecho; requiere descriptores de hábitat |
 | Royle–Nichols (liebre) | Corrige una detección desigual entre estaciones | La detección depende de la abundancia local | Ocupación de la liebre sin el sesgo de CT09 | No hecho |
-| Actividad humana como covariable | Mide la perturbación por estación | 1.674 imágenes de personas y vehículos | Explicaría la presencia del perro y, en (iv), la nocturnidad de los nativos | No hecho |
+| Actividad humana como covariable | Mide la perturbación por estación | 1.674 imágenes de personas y vehículos; cerca del 58 % en días de instalación o retiro, así que mide sobre todo presencia del equipo | Explicaría la presencia del perro y, en (iv), la nocturnidad de los nativos | Imágenes cargadas; falta definir el índice |
 
 **Se excluyen**, con la razón:
 
@@ -194,6 +195,7 @@ liebre (138 / 112), culpeo × perro (140 / 46) y liebre × perro (124 / 46).
 |---|---|---|---|---|
 | Actividad según el sitio | Muestra si el perro cambia el horario de los nativos | Curva del culpeo en estaciones con y sin perro (o según la actividad humana) | Si el culpeo es más nocturno donde hay perros, hay indicio de desplazamiento | No hecho |
 | Tiempo entre encuentros | Muestra si una especie evita el sitio que otra acaba de usar | Tiempo del perro al culpeo en estaciones compartidas, contra un azar construido por permutación (Niedballa et al. 2019) | Distingue evitación de simple separación de horarios | No hecho; poder bajo |
+| Acompañamiento del perro | Muestra si el perro anda con personas | Persona o vehículo en la misma estación a menos de 30 min | 12 de 49 eventos acompañados (mínimo: aún no se revisan las fotos con persona y perro juntos); 14 de los 37 restantes en CT09 | Hecho (primera lectura) |
 | Sensibilidad sin CT03 ni CT09 | Muestra si dos estaciones sostienen el resultado | Repetir el solapamiento excluyéndolas, y dejando fuera cada estación | Nativos × perro sigue Bajo (sección 4) | Hecho |
 
 ---
@@ -201,8 +203,10 @@ liebre (138 / 112), culpeo × perro (140 / 46) y liebre × perro (124 / 46).
 # 6. Lo que todavía no podemos afirmar
 
 - Que los nativos **evitan** al perro. Hoy solo se muestra una separación de horarios.
+- Que el "perro" sea un perro independiente: casi todos son los del guardaparque en jornadas
+  de terreno, así que "nativos × perro" se lee como **nativos × presencia del equipo**.
 - Que la liebre ocupa menos territorio que el culpeo.
-- Ningún valor de ψ, hasta reajustarlo con errores estándar.
+- Que la altitud no importe: no se detectó efecto, pero el poder es bajo.
 - Que la liebre cambie de horario entre temporadas: sus dos mitades del año vienen de
   estaciones y años distintos.
 - Nada sobre puma, güiña ni jabalí más allá de su presencia.
@@ -229,11 +233,11 @@ qué día de referencia se usa (el promedio del sitio o el equinoccial).
 
 | # | Qué | Pregunta |
 |---:|---|---|
-| 1 | Ocupación con covariables (`unmarked`, Royle–Nichols) | (ii) |
+| 1 | Ocupación con covariables: altitud **hecho**; faltan actividad humana y Royle–Nichols | (ii) |
 | 2 | Prueba de si el perro desplaza a los nativos | (iv) |
 | 3 | Seguimiento de la liebre | (i) |
 | 4 | Recuperar fotos sin hora | (i), (iii) |
 | 5 | ~~Cambios de actividad entre temporadas~~ **Hecho** | (iii) |
-| 6 | Imágenes de personas y vehículos | (ii), (iv) |
+| 6 | Imágenes de personas y vehículos: cargadas, acompañamiento del perro hecho; falta el índice | (ii), (iv) |
 | 7 | Altura de cámara como variable | (i) |
 | 8 | ~~Análisis de sensibilidad~~ **Hecho** | todas |
